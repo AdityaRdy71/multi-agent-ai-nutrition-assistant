@@ -1,0 +1,5 @@
+venv/
+__pycache__/
+*.pyc
+dietician.db
+.env
