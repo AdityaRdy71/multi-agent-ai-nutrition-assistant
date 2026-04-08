@@ -9,6 +9,7 @@ from app.agents.swap_agent import swap_meal
 from app.agents.progress_agent import get_progress_insight
 from app.agents.verified_response_agent import build_verified_response
 from app.agents.nutrition_verifier import verify_nutrition_response
+from app.knowledge.pipeline import get_verified_knowledge
 
 app = FastAPI()
 
@@ -324,7 +325,7 @@ def demo_progress(user_id: int, db: Session = Depends(get_db)):
             "status": "error",
             "message": str(e)
         }
-        
+
 
 
 @app.get("/verified-knowledge-response")
@@ -367,3 +368,8 @@ Caution:
             "status": "error",
             "message": str(e)
         }
+
+@app.get("/knowledge/{topic_key}")
+def knowledge_response(topic_key: str):
+    return get_verified_knowledge(topic_key)
+    
