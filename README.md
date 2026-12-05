@@ -1,4 +1,4 @@
-# Dietician AI Prototype
+# Multi Agent AI Nutrition Assistant 
 
 AI-powered nutrition assistant that generates personalized diet plans, tracks progress, and provides adaptive recommendations using verified nutrition knowledge.
 
